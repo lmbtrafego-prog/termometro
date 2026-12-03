@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termômetro de Conteúdo</title>
+<meta name="description" content="Descubra em 1 minuto a temperatura do seu perfil no Instagram: o que está funcionando, o que não está e o que mudar primeiro. Grátis.">
+<meta property="og:title" content="Termômetro de Conteúdo · diagnóstico grátis do seu perfil">
+<meta property="og:description" content="Descubra em 1 minuto o que está funcionando no seu Instagram e o que está travando seu engajamento.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff6b00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='24' y='4' width='16' height='40' rx='8' fill='%23ff6b00'/%3E%3Ccircle cx='32' cy='48' r='13' fill='%23ff6b00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Pixel da Meta -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2357482908345651');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2357482908345651&ev=PageView&noscript=1" alt=""></noscript>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111111);--card:light-dark(#f4f4f4,#1c1c1c);--field:light-dark(#ffffff,#262626);
+--line:light-dark(#e1e1e1,#353535);--ink:light-dark(#151515,#f3f3f3);--mut:light-dark(#7d7d7d,#a3a3a3);
+--or:#ff6b00;--gr:#2ecc71;--bad:#e5484d;--ok:#f5a524;--cold:#3b82f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:36px 16px 40px}
+h1{font-size:clamp(32px,8vw,42px);line-height:1.05;font-weight:900;text-align:center;margin:0 0 10px;text-wrap:balance}
+h1 span{display:block;color:var(--or)}
+.sub{text-align:center;color:var(--mut);margin:0 0 26px}
+.card{background:var(--card);border-radius:24px;padding:26px 20px;margin-bottom:20px}
+h2{color:var(--or);font-size:21px;font-weight:800;margin:0 0 14px;line-height:1.2}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 8px}
+input{width:100%;font:500 17px Montserrat,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;outline:none}
+input:focus{border-color:var(--or)}
+input::placeholder{color:light-dark(#b9b9b9,#666)}
+.f{margin-bottom:16px}
+.at{position:relative}.at span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--or)}.at input{padding-left:34px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0;font-size:15px;font-weight:600;line-height:1.35}
+.yn{display:flex;gap:6px}
+.yn button{min-width:58px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:700 14px Montserrat;cursor:pointer}
+.yn button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.q.miss p{color:var(--bad)}
+.btn{display:block;width:100%;border:0;border-radius:14px;min-height:56px;font:700 18px Montserrat;color:#fff;background:var(--or);cursor:pointer;text-align:center;text-decoration:none;line-height:56px;margin-top:18px}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#err{color:var(--bad);font-weight:600;text-align:center;margin:12px 0 0;font-size:14px;min-height:1px}
+#res{display:none}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
+.thermo{width:70px;height:210px}
+.deg{font-size:clamp(64px,18vw,92px);font-weight:900;line-height:1;color:var(--lvl)}
+.lvl{display:inline-block;margin-top:8px;padding:7px 15px;border-radius:999px;font-weight:800;font-size:15px;background:color-mix(in srgb,var(--lvl) 18%,transparent);color:var(--lvl)}
+.hd{color:var(--mut);font-size:14px;margin-top:6px}
+.verdict{font-size:16px;font-weight:600;margin:0 0 20px}
+h3{font-size:17px;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{background:var(--field);border-radius:12px;padding:11px 14px;font-size:15px}
+.ins{background:var(--or);color:#fff;border-radius:18px;padding:18px;margin-top:22px}
+.ins b{display:block;font-size:17px;margin-bottom:6px}
+.ins p{margin:0;font-size:15px}
+.redo{background:none;border:0;color:var(--mut);font:600 14px Montserrat;text-decoration:underline;cursor:pointer;display:block;margin:12px auto 0;min-height:44px}
+.cta{text-align:center}
+.cta h2{color:var(--ink);font-size:clamp(22px,6vw,27px);font-weight:900;line-height:1.25;text-wrap:balance;margin-bottom:10px}
+.cta h2 span{color:var(--or)}
+.cta p{color:var(--mut);margin:0}
+.cta .btn{background:var(--gr)}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
+@media (prefers-reduced-motion:no-preference){#fill{transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Termômetro de <span>Conteúdo</span></h1>
+  <p class="sub">Descubra em 1 minuto a temperatura do seu perfil</p>
+
+  <form class="card" id="form" novalidate>
+    <h2>Seu perfil</h2>
+    <div class="f"><label for="handle">Seu @</label><div class="at"><span>@</span><input id="handle" autocomplete="off" autocapitalize="none" placeholder="seuperfil"></div></div>
+    <div class="f"><label for="seg">Número de seguidores</label><input id="seg" class="num" inputmode="numeric" placeholder="Ex: 15.000"></div>
+    <div class="f"><label for="views">Média de visualizações dos seus últimos posts</label><input id="views" class="num" inputmode="numeric" placeholder="Ex: 1.200">
+      <div class="hint">Olhe as visualizações dos últimos 9 Reels na aba de Reels do seu perfil e faça uma média.</div></div>
+
+    <h2 style="margin-top:24px">Olhe seu perfil e responda</h2>
+    <div id="qs"></div>
+    <button type="submit" class="btn">Ver minha temperatura</button>
+    <p id="err" role="alert"></p>
+  </form>
+
+  <section class="card" id="res" aria-live="polite">
+    <div class="hero">
+      <svg class="thermo" viewBox="0 0 76 230" aria-hidden="true">
+        <defs><clipPath id="tube"><rect x="26" y="10" width="24" height="176" rx="12"/><circle cx="38" cy="198" r="24"/></clipPath></defs>
+        <g clip-path="url(#tube)"><rect width="76" height="230" fill="var(--line)"/>
+          <rect id="fill" x="0" y="18" width="76" height="212" fill="var(--lvl)" style="transform-box:fill-box;transform-origin:bottom;transform:scaleY(.15)"/></g>
+        <g stroke="var(--mut)" stroke-width="2"><line x1="56" y1="30" x2="66" y2="30"/><line x1="56" y1="70" x2="62" y2="70"/><line x1="56" y1="110" x2="66" y2="110"/><line x1="56" y1="150" x2="62" y2="150"/></g>
+        <rect x="31" y="22" width="5" height="150" rx="2.5" fill="#fff" opacity=".35"/>
+      </svg>
+      <div><div class="deg" id="deg">0°</div><div class="lvl" id="lvl"></div><div class="hd" id="hd"></div></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <h3><i style="background:var(--gr)"></i>O que está funcionando</h3><ul id="good"></ul>
+    <h3><i style="background:var(--bad)"></i>O que não está funcionando</h3><ul id="bad"></ul>
+    <div class="ins"><b>Seu insight</b><p id="ins"></p></div>
+    <button type="button" class="redo" id="redo">Refazer</button>
+  </section>
+
+  <section class="card cta">
+    <h2>Se você quer ter acesso a <span>30 dias de conteúdo</span> para aumentar seu engajamento rápido</h2>
+    <p>Toque no botão abaixo</p>
+    <a class="btn" id="ctaBtn" href="#">Clique aqui para descobrir</a>
+  </section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+{
+/* ===== CONFIGURE AQUI ===== */
+const CTA_LINK = "https://pay.hotmart.com/P108450094R?src=termometro";
+const ASSINATURA = "Pronto pra Postar · Digital Growth";
+/* ========================== */
+
+/* bom: resposta que é positiva | peso | texto se funciona | texto se não funciona | insight (ordem = prioridade) */
+const Q = [
+  {q:"Seu 1º post fixado é uma apresentação sua (quem você é, o que faz e para quem)?", bom:"sim", p:14,
+   ok:"Quem chega no perfil já entende quem você é.", no:"Quem chega no perfil não entende de cara quem você é.",
+   ins:"Grave um post de apresentação e fixe em 1º lugar: quem você é, o que você resolve e para quem. Fale mais do resultado que a pessoa tem com você do que dos seus títulos."},
+  {q:"Sua bio diz o que você faz e para quem, em uma frase?", bom:"sim", p:12,
+   ok:"Sua bio deixa clara a sua promessa.", no:"Sua bio não deixa clara a sua promessa.",
+   ins:"Reescreva a 1ª linha da bio no formato: \"Ajudo [quem] a [resultado] com [seu método]\"."},
+  {q:"Algum post fixado mostra resultado de cliente ou aluna?", bom:"sim", p:12,
+   ok:"Sua vitrine tem prova social.", no:"Falta prova social na vitrine.",
+   ins:"Fixe um post com resultado de cliente: antes e depois, print de depoimento ou história de transformação. É o que convence quem ainda não te conhece."},
+  {q:"Você usa os 3 posts fixados?", bom:"sim", p:8,
+   ok:"Seus 3 fixados estão trabalhando por você.", no:"Você está desperdiçando espaço nos fixados.",
+   ins:"Use os 3 fixados: 1) sua apresentação, 2) um resultado de cliente, 3) seu post que mais viralizou."},
+  {q:"Você posta venda só com \"link na bio\", sem um conteúdo antes?", bom:"nao", p:10,
+   ok:"Você vende sem espantar o público.", no:"Venda seca derruba seu alcance.",
+   ins:"Pare de postar venda seca. Comece com um gancho que gere curiosidade (\"Parece besteira, até você saber que…\") e só no final leve para o link."},
+  {q:"A maioria dos seus 9 primeiros posts é Reels?", bom:"sim", p:8,
+   ok:"Você usa o formato que mais alcança gente nova.", no:"Poucos Reels: você alcança pouca gente nova.",
+   ins:"Transforme seus melhores carrosséis em Reels curtos, com o título do carrossel escrito na tela nos 3 primeiros segundos."},
+  {q:"Suas capas têm um título grande que dá para ler na grade?", bom:"sim", p:8,
+   ok:"Suas capas chamam atenção na grade.", no:"Suas capas não dizem do que o post fala.",
+   ins:"Coloque um título curto e grande em toda capa (\"5 erros que…\", \"Produtos inúteis…\"). A grade vira um cardápio do que você ensina."},
+  {q:"Suas legendas terminam com uma pergunta ou chamada?", bom:"sim", p:8,
+   ok:"Você puxa conversa nas legendas.", no:"Suas legendas não puxam conversa.",
+   ins:"Termine toda legenda com uma pergunta que se responde em uma palavra (\"A ou B?\") e responda os comentários na primeira hora."},
+  {q:"Você postou pelo menos 3 vezes na última semana?", bom:"sim", p:6,
+   ok:"Você está com uma boa constância.", no:"Pouca constância: o algoritmo esquece de você.",
+   ins:"Defina 3 dias fixos de postagem por semana e cumpra antes de pensar em aumentar."}
+];
+const $ = id => document.getElementById(id);
+const num = s => parseInt(String(s).replace(/\D/g,""),10) || 0;
+const track = (ev, data, custom) => { try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev, data || {}); } catch (e) {} };
+$("ctaBtn").href = CTA_LINK; if (ASSINATURA) $("foot").textContent = ASSINATURA;
+$("ctaBtn").addEventListener("click", ()=>track("InitiateCheckout", {content_name:"Pronto pra Postar", value:67, currency:"BRL"}));
+
+$("qs").innerHTML = Q.map((x,i)=>`<div class="q" data-i="${i}"><p>${x.q}</p><div class="yn"><button type="button" data-v="sim" aria-pressed="false">Sim</button><button type="button" data-v="nao" aria-pressed="false">Não</button></div></div>`).join("");
+const resp = {};
+$("qs").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  const row = b.closest(".q"); resp[row.dataset.i] = b.dataset.v; row.classList.remove("miss");
+  row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+});
+document.addEventListener("input", e=>{ if (!e.target.classList.contains("num")) return; const n = num(e.target.value); e.target.value = n ? n.toLocaleString("pt-BR") : ""; });
+
+const curva = (x,pts)=>{ if (x<=pts[0][0]) return pts[0][1]; for (let i=1;i<pts.length;i++) if (x<=pts[i][0]){const [a,b]=pts[i-1],[c,d]=pts[i];return b+(d-b)*(x-a)/(c-a);} return pts[pts.length-1][1]; };
+const pct = x => (x*100).toFixed(x<.1?1:0).replace(".",",")+"%";
+
+$("form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const handle = $("handle").value.trim().replace(/^@+/,"").replace(/\s/g,"");
+  const seg = num($("seg").value), views = num($("views").value);
+  const falta = Q.map((_,i)=>i).filter(i=>!resp[i]);
+  falta.forEach(i=>document.querySelector(`.q[data-i="${i}"]`).classList.add("miss"));
+  let err = !handle ? "Coloque o seu @." : !seg ? "Coloque o número de seguidores." : !views ? "Coloque a média de visualizações." : falta.length ? "Responda todas as perguntas (as que faltam estão em vermelho)." : "";
+  $("err").textContent = err; if (err) return;
+
+  const alcance = views/seg;
+  const scAlc = curva(alcance, [[0,0],[.05,20],[.15,45],[.3,70],[.6,90],[1,100]]);
+  const totP = Q.reduce((a,x)=>a+x.p,0);
+  const scQ = Q.reduce((a,x,i)=>a+(resp[i]===x.bom?x.p:0),0)/totP*100;
+  const nota = Math.round(scAlc*.4 + scQ*.6);
+
+  const good = [], bad = [];
+  if (scAlc>=60) good.push(`Bom alcance: seus posts chegam a ${pct(alcance)} dos seus seguidores.`);
+  else if (scAlc<40) bad.push(`Pouco alcance: seus posts chegam a só ${pct(alcance)} dos seus seguidores.`);
+  Q.forEach((x,i)=>(resp[i]===x.bom?good:bad).push(resp[i]===x.bom?x.ok:x.no));
+  const falhas = Q.filter((x,i)=>resp[i]!==x.bom);
+
+  const N = [[35,"Congelado","var(--cold)","Seu perfil ainda não está pronto para atrair e converter. A boa notícia: os ajustes são simples."],
+             [55,"Morno","var(--ok)","Tem coisa boa aqui, mas o perfil ainda não engrena. Ajuste os pontos abaixo e a temperatura sobe rápido."],
+             [75,"Quente","var(--or)","Seu perfil está no caminho certo. Faltam poucos ajustes para ele trabalhar sozinho por você."],
+             [101,"Pegando fogo","var(--bad)","Seu perfil está acima da média. Agora o foco é constância e conversão."]];
+  const [, nome, cor, frase] = N.find(n=>nota<n[0]);
+  $("res").style.setProperty("--lvl", cor);
+  $("lvl").textContent = nome; $("hd").textContent = "@" + handle; $("verdict").textContent = frase;
+  const li = a => a.slice(0,3).map(t=>{const l=document.createElement("li");l.textContent=t;return l.outerHTML;}).join("") || "<li>Nada por aqui ainda.</li>";
+  $("good").innerHTML = li(good); $("bad").innerHTML = falhas.length || scAlc<40 ? li(bad) : "<li>Nenhum ponto fraco nas respostas. Mantenha a constância.</li>";
+  $("ins").textContent = falhas.length ? falhas[0].ins : scAlc<40 ? "Seu perfil está bem montado, mas chega a pouca gente. Faça mais Reels com gancho forte nos 3 primeiros segundos e repita os temas dos seus posts que mais tiveram visualizações." : "Pegue os 3 posts com mais visualizações dos últimos meses e faça uma nova versão de cada um. Repetir o que já funcionou é o jeito mais rápido de crescer.";
+  track("Lead", {content_name:"Termômetro de Conteúdo", nota, nivel:nome});
+
+  $("res").style.display = "block";
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $("fill").style.transform = `scaleY(${(.15+.85*nota/100).toFixed(3)})`; }));
+  if (reduz) $("deg").textContent = nota+"°";
+  else { const t0=performance.now(); const passo=t=>{const k=Math.min(1,(t-t0)/1100);$("deg").textContent=Math.round(nota*(1-Math.pow(1-k,3)))+"°";if(k<1)requestAnimationFrame(passo);};requestAnimationFrame(passo); }
+  $("res").scrollIntoView({behavior: reduz?"auto":"smooth", block:"start"});
+});
+$("redo").addEventListener("click", ()=>{ $("res").style.display="none"; $("fill").style.transform="scaleY(.15)"; $("form").scrollIntoView({behavior:"smooth"}); });
+}
+</script>
+</body>
+</html>
